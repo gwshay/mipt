@@ -2,9 +2,11 @@
 
 [**Open the notebook**](mipt.ipynb) · [Simulation data](results/sweep.csv)
 
-A periodic chain of qubits evolves under alternating two-qubit gates and local $Z$ measurements. The two circuits differ only in the gate ensemble. The notebook computes tripartite mutual information $I_3$ from von Neumann entanglement entropies in bits, following [Zabalo et al., Fig. 2](https://arxiv.org/abs/1911.00008).
+A numerical reproduction of the tripartite mutual information (TMI) crossing and finite-size scaling collapse in [Zabalo et al., Fig. 2](https://arxiv.org/abs/1911.00008).
 
-Each left panel shows the crossing as the measurement probability $p_M$ varies. The right panel uses the same data with the horizontal axis rescaled by the fitted $p_c$ and $\nu$.
+The notebook simulates a periodic qubit chain with alternating layers of Haar or Clifford gates and single-site $Z$ measurements. It computes $I_3$ from the von Neumann entanglement entropies of four equal regions and their unions.
+
+Each left panel shows $I_3$ versus the measurement probability $p_M$. Each right panel shows the same data against $(p_M-p_c)N^{1/\nu}$, with $p_c$ and $\nu$ fitted separately for each ensemble.
 
 ### Haar
 
@@ -14,7 +16,9 @@ Each left panel shows the crossing as the measurement probability $p_M$ varies. 
 
 ![Clifford circuit crossing and finite-size collapse](results/clifford.png)
 
-The Clifford crossing at $p_c\simeq0.158$ is close to the published $0.154(4)$. The smaller Haar chains cross at $p_c\simeq0.192$, above the published $0.168(5)$. These estimates use an unweighted collapse fit. The Haar result is particularly sensitive to finite size, with $N=8,12,16$ here and $N=16,20,24$ in [the paper](https://arxiv.org/abs/1911.00008).
+For Clifford circuits with $N=16,32,64,124$, the collapse fit gives $p_c\simeq0.160$ and $\nu\simeq1.29$. For Haar circuits with $N=8,12,16$, it gives $p_c\simeq0.192$ and $\nu\simeq0.95$.
+
+[Zabalo et al., Table I](https://arxiv.org/abs/1911.00008) report $p_c=0.154(4)$ for Clifford and $0.168(5)$ for Haar. The smaller Haar chains here show a higher crossing. These finite-size fits use an unweighted variance across sizes. The exponent is sensitive to the fit window. Restricting the Clifford fit to $0.13\leq p_M\leq0.19$ gives $\nu\simeq1.21$ while $p_c$ stays near $0.16$.
 
 ## Reproduce
 
